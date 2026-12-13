@@ -220,7 +220,7 @@
         }
       });
       const hand = kinds.filter((k) => k === 'hand').length;
-      if (hand !== lastHand) { count.textContent = hand; count.parentElement.classList.toggle('is-low', hand <= 2); lastHand = hand; }
+      if (hand !== lastHand) { count.textContent = hand; const lbl = count.nextElementSibling; lbl.dataset.i18n = hand === 1 ? 'v7.count1' : 'v7.count'; lbl.textContent = t(lbl.dataset.i18n); count.parentElement.classList.toggle('is-low', hand <= 2); lastHand = hand; }
       if (hint) hint.style.opacity = progress > 0.04 ? 0 : 1;
     };
     const layout = () => { measure(); draw(); html.classList.add('route-ready'); };
